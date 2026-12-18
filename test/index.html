@@ -1159,6 +1159,7 @@ form.addEventListener('submit',async e=>{
     const res=await send({action:'questionnaire',...payload,page:SURVEY_PAGE});
     if(!res||!res.saved)throw new Error('not saved');
     successBox.innerHTML='<strong>Thank you for your time.</strong><br>Your answers have been sent and will help shape Applywise. If you shared your WhatsApp number, we will let you know when it is ready.<br><a class="btn" href="#apply">Now tailor your CV free</a>';
+    successBox.querySelector('a').addEventListener('click',ev=>{ev.preventDefault();document.getElementById('apply').scrollIntoView({behavior:'smooth',block:'start'});});
     /* Carry the name and WhatsApp into the CV tool, so nobody types them twice */
     const tool=document.getElementById('applyForm');
     if(tool){
