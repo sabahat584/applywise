@@ -347,6 +347,7 @@ footer{background:#0c2341;color:#cfdbe8;padding:26px 0}
 #survey .submit{width:100%}
 #survey .error{display:none;color:#a3303b;font-size:15px;margin-top:12px}
 #survey .success{display:none;background:var(--green-bg);border:1px solid #bfe2d3;border-radius:8px;padding:16px;margin-bottom:20px;font-size:16px;line-height:1.6;color:#1d5a44}
+#survey .success .btn{margin-top:12px}
 #survey .privacy{font-size:14px;line-height:1.6;color:var(--muted);margin:14px 0 0}
 #survey .survey-photo{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin-top:24px;background:#e6edf5}
 @media (min-width:981px){#survey .survey-intro{position:sticky;top:100px}}
@@ -373,6 +374,7 @@ footer{background:#0c2341;color:#cfdbe8;padding:26px 0}
       <p class="lead">A CV that matches the job gives you <strong>a better chance of an interview call.</strong></p>
       <div class="actions">
         <a class="btn" href="#apply">Tailor my CV free</a>
+        <a class="btn-light" href="#survey">Answer 7 quick questions</a>
         <a class="btn-light" href="#example">See an example</a>
       </div>
       <ul class="points"><li>3 free CVs, no sign-up.</li><li>Made for ATS software and AI screening.</li><li>Works with a photo of the job ad.</li></ul>
@@ -1064,11 +1066,12 @@ function makePdf(cv){
   doc.save(file);
 }
 
-/* Phone bar hides while the tool is on screen */
+/* Phone bar hides while the survey or the tool is on screen */
 const bar=$('mobileBar');
 if('IntersectionObserver' in window){
-  const io=new IntersectionObserver(es=>es.forEach(en=>bar.classList.toggle('hide',en.isIntersecting)),{threshold:0.05});
-  io.observe($('apply'));
+  const onScreen=new Set();
+  const io=new IntersectionObserver(es=>{es.forEach(en=>{en.isIntersecting?onScreen.add(en.target.id):onScreen.delete(en.target.id);});bar.classList.toggle('hide',onScreen.size>0);},{threshold:0.05});
+  io.observe($('apply'));io.observe($('survey'));
 }
 /* ---------- 7-question survey (same as the original page) */
 const SURVEY_PAGE='applywise-survey-test';
@@ -1155,7 +1158,14 @@ form.addEventListener('submit',async e=>{
   try{
     const res=await send({action:'questionnaire',...payload,page:SURVEY_PAGE});
     if(!res||!res.saved)throw new Error('not saved');
-    successBox.innerHTML='<strong>Thank you for your time.</strong><br>Your answers have been sent and will help shape Applywise. If you shared your WhatsApp number, we will let you know when it is ready.';
+    successBox.innerHTML='<strong>Thank you for your time.</strong><br>Your answers have been sent and will help shape Applywise. If you shared your WhatsApp number, we will let you know when it is ready.<br><a class="btn" href="#apply">Now tailor your CV free</a>';
+    /* Carry the name and WhatsApp into the CV tool, so nobody types them twice */
+    const tool=document.getElementById('applyForm');
+    if(tool){
+      if(payload.personName&&!tool.elements.name.value)tool.elements.name.value=payload.personName;
+      if(payload.whatsapp&&!tool.elements.whatsapp.value)tool.elements.whatsapp.value=payload.whatsapp;
+      if(payload.personName||payload.whatsapp){const p=store.get('profile')||{};store.set('profile',{name:p.name||payload.personName,email:p.email||'',whatsapp:p.whatsapp||payload.whatsapp});}
+    }
     successBox.style.display='block';
     form.reset();
     document.getElementById('spendFollow').hidden=true;
