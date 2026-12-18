@@ -152,7 +152,6 @@ textarea.input{min-height:110px;resize:vertical}
 .field-row.bad .err{display:block}
 .field-row.bad .input,.field-row.bad .file,.field-row.bad .choices label{border-color:#e2a9af}
 .submit{width:100%;margin-top:4px}
-.ai-note{font-size:14px;line-height:1.55;color:var(--text);background:var(--pale-2);border-radius:8px;padding:10px 12px;margin:6px 0 10px}
 .privacy{font-size:14px;line-height:1.6;color:var(--muted);margin:14px 0 0}
 .success{display:none;background:var(--green-bg);border:1px solid #bfe2d3;border-radius:8px;padding:16px;margin-bottom:20px;font-size:16px;line-height:1.6;color:#1d5a44}
 .form-error{display:none;color:var(--red);font-size:15px;margin-top:12px}
@@ -348,6 +347,11 @@ footer{background:#0c2341;color:#cfdbe8;padding:26px 0}
 #survey .error{display:none;color:#a3303b;font-size:15px;margin-top:12px}
 #survey .success{display:none;background:var(--green-bg);border:1px solid #bfe2d3;border-radius:8px;padding:16px;margin-bottom:20px;font-size:16px;line-height:1.6;color:#1d5a44}
 #survey .success .btn{margin-top:12px}
+#survey .unlock-note{margin-top:10px;font-weight:700;color:var(--navy)}
+.locked{padding:32px 28px;text-align:center}
+.locked h3{font-size:22px;margin:0 0 8px}
+.locked p{margin:0 0 18px}
+@media (max-width:700px){.locked{padding:24px 16px}.locked .btn{width:100%}}
 #survey .privacy{font-size:14px;line-height:1.6;color:var(--muted);margin:14px 0 0}
 #survey .survey-photo{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin-top:24px;background:#e6edf5}
 @media (min-width:981px){#survey .survey-intro{position:sticky;top:100px}}
@@ -360,7 +364,7 @@ footer{background:#0c2341;color:#cfdbe8;padding:26px 0}
 <header>
   <div class="container nav">
     <a class="brand" href="#top"><i>A</i>Applywise</a>
-    <a class="btn" href="#apply">Tailor my CV free</a>
+    <a class="btn" href="#apply" data-cta="short">Tailor my CV free</a>
   </div>
 </header>
 
@@ -373,8 +377,7 @@ footer{background:#0c2341;color:#cfdbe8;padding:26px 0}
       <p class="lead"><strong>Many companies now use software and AI tools to check CVs before a person reads them.</strong> Applywise rewrites your CV for each job, so the skills the employer wants are easy to find.</p>
       <p class="lead">A CV that matches the job gives you <strong>a better chance of an interview call.</strong></p>
       <div class="actions">
-        <a class="btn" href="#apply">Tailor my CV free</a>
-        <a class="btn-light" href="#survey">Answer 7 quick questions</a>
+        <a class="btn" href="#apply" data-cta="long">Tailor my CV free</a>
         <a class="btn-light" href="#example">See an example</a>
       </div>
       <ul class="points"><li>3 free CVs, no sign-up.</li><li>Made for ATS software and AI screening.</li><li>Works with a photo of the job ad.</li></ul>
@@ -410,7 +413,7 @@ footer{background:#0c2341;color:#cfdbe8;padding:26px 0}
       <div class="step"><div class="art" aria-hidden="true">
         <div class="doc"><b>Ayesha Khan</b><span class="role">Marketing graduate, Karachi</span><span class="h">Experience</span>Social media posting<br>Marketing tasks<br>Monthly reports<span class="h">Skills</span>Canva, Excel</div>
         <span class="file-chip"><em>PDF</em>Your CV</span>
-      </div><div class="n">1</div><h3>Add your CV once</h3><p>Upload your current CV as a PDF or Word file, even if it needs work.</p></div>
+      </div><div class="n">1</div><h3>Add your CV once</h3><p>Upload your current CV as a PDF, a Word file or a photo, even if it needs work.</p></div>
       <div class="step"><div class="art" aria-hidden="true">
         <div class="mini-phone"><div class="scr"><div class="ad"><span class="hire">We're hiring</span><b>Marketing Executive</b>Retail brand, Karachi<br>Meta Ads, lead generation, weekly reporting</div><div class="cam"></div></div></div>
       </div><div class="n">2</div><h3>Add the job ad</h3><p>Paste the job description, or upload a photo or screenshot of the ad.</p></div>
@@ -485,7 +488,7 @@ footer{background:#0c2341;color:#cfdbe8;padding:26px 0}
     </div>
 
     <div class="survey-shell">
-      <div class="survey-head"><div class="eyebrow">Applywise research</div><h3>Help shape the support job seekers need.</h3><p>Your answers will help us understand which challenges matter most.</p></div>
+      <div class="survey-head"><div class="eyebrow">Applywise research</div><h3>Help shape the support job seekers need.</h3><p>Your answers will help us understand which challenges matter most.</p><p class="unlock-note" id="unlockNote">Answer these 7 questions to unlock your free CV tool.</p></div>
       <div class="formbody">
         <form id="researchForm" novalidate>
           <div class="success" id="successMsg" role="status"></div>
@@ -583,12 +586,18 @@ footer{background:#0c2341;color:#cfdbe8;padding:26px 0}
       <div class="eyebrow">Free to try</div>
       <h2>Tailor your CV now.</h2>
       <p><strong>Get 3 tailored CVs free. No sign-up, no password.</strong> Add your CV and the job ad, and your new CV appears on this page, ready to download as a PDF.</p>
-      <ul><li>PDF or Word (.docx) CV, up to 5 MB</li><li>Job ad as text, a photo or a PDF</li><li>We don't keep your CV</li></ul>
+      <ul><li>Your CV in any format: PDF, Word, text or a photo, up to 5 MB</li><li>Job ad as text, a photo or a PDF</li><li>We don't keep your CV</li></ul>
       <img class="form-photo" src="data:image/webp;base64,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Y2JvcqJnYWN0aW9uc4KiZmFjdGlvbmtjMnBhLm9wZW5lZGpwYXJhbWV0ZXJzoWtpbmdyZWRpZW50c4GiY3VybHgtc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5pbmdyZWRpZW50LnYzZGhhc2hYIAvwMP/RUJdv8wyDNLAgopKjQOKOMJlCiRdIvEhPt4+qpGZhY3Rpb254HWNvbS5hbnRocm9waWMuY2xhdWRlLnByb3ZpZGVkanBhcmFtZXRlcnOheB9jb20uYW50aHJvcGljLm9yaWdpbi1jb25maWRlbmNlZ3Vua25vd25rZGVzY3JpcHRpb254ZkNsYXVkZSBwcm92aWRlZCB0aGlzIGZpbGUgYXQgdGhlIHJlcXVlc3Qgb2YgYSB1c2VyIGFuZCBtYXkgaGF2ZSBjcmVhdGVkIG9yIG1vZGlmaWVkIHRoZSBmaWxlIGNvbnRlbnRzLm1zb2Z0d2FyZUFnZW50oWRuYW1lZkNsYXVkZXJhbGxBY3Rpb25zSW5jbHVkZWT1AAAAyGp1bWIAAABAanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5oYXNoLmRhdGEAAAAAGGMyc2hX39g4gN61szn302ovxTQ+AAAAgGNib3KlY2FsZ2ZzaGEyNTZjcGFkTAAAAAAAAAAAAAAAAGRoYXNoWCASXGdTzRhEWF7BYvOruk396WshliPndo7Mtl6GYXzqYGRuYW1lbmp1bWJmIG1hbmlmZXN0amV4Y2x1c2lvbnOBomVzdGFydBksAGZsZW5ndGgZFocAAAI+anVtYgAAACdqdW1kYzJjbAARABCAAACqADibcQNjMnBhLmNsYWltLnYyAAAAAg9jYm9ypWNhbGdmc2hhMjU2aXNpZ25hdHVyZXhNc2VsZiNqdW1iZj0vYzJwYS91cm46YzJwYTozOGE5MTVjMi03MTY4LTQzYTctODA3Yy1hNTg1NmQxMzhlMGQvYzJwYS5zaWduYXR1cmVqaW5zdGFuY2VJRHgseG1wOmlpZDoyOWUzMmZiYi00ODA1LTRhYjYtYjYxZS03NDFjMzJkMTA0MGNyY3JlYXRlZF9hc3NlcnRpb25zg6JjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggC/Aw/9FQl2/zDIM0sCCikqNA4o4wmUKJF0i8SE+3j6qiY3VybHgqc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5hY3Rpb25zLnYyZGhhc2hYIJVyahkcVJXwz1uglvz6xnPQ7NW6d9AkujgHNDb2L09aomN1cmx4KXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaGFzaC5kYXRhZGhhc2hYIKH4FBM7XryNwYMJC6AkzeBBArG6mTPijhE2lKjlONHldGNsYWltX2dlbmVyYXRvcl9pbmZvo2RuYW1lb0FudGhyb3BpYyBGaWxlc2d2ZXJzaW9uZTEuMC4wa3NwZWNWZXJzaW9uZTIuNC4wAAAQOGp1bWIAAAAoanVtZGMyY3MAEQAQgAAAqgA4m3EDYzJwYS5zaWduYXR1cmUAAAAQCGNib3LShFkCEqIBJhghWQIKMIICBjCCAY2gAwIBAgIUQOWgCu7COdC+uIP6BkIFPWdVEwAwCgYIKoZIzj0EAwMwSTEXMBUGA1UEChMOQW50aHJvcGljLCBQQkMxLjAsBgNVBAMTJUFudGhyb3BpYyBDb250ZW50IENyZWRlbnRpYWxzIFJvb3QgQ0EwHhcNMjYwODA3MTg0MzU2WhcNMjgwODA2MTk0MzU2WjBEMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEpMCcGA1UEAxMgQW50aHJvcGljIENsYXVkZSBDb250ZW50IFNpZ25pbmcwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAASYegpry1AYBRTVNL1CpTlbROnY3dey+UrsF9C3phYrATN3ZHf93Mo8RQN0KOUuOn19P4oWNFWe5n2/She9N7eTo1gwVjAOBgNVHQ8BAf8EBAMCB4AwFQYDVR0lBA4wDAYKKwYBBAGD6F4CATAMBgNVHRMBAf8EAjAAMB8GA1UdIwQYMBaAFM5R4gSBTmRbI/jjxM+aPpzB11zCMAoGCCqGSM49BAMDA2cAMGQCMDFzHRSeAXrSy1WOzkbhPZ6Km2wGTmZ/2gK18k8BQGXyqz88Rdrz6CTX9flAnYNVxgIwcF9c3fVhqmJKpi+UhasNUMko69cyX6STPfta3Q8EjyzDjzoyrol46FP6VFHhvUcJoWNwYWRZDZ4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD2WEDz7XnySINtiiu5eamAbx2HjHrw8w6djuJYxRuDYXy7eAe+2brixCPEMPdoau4n+lS/G5wc9tyBguYhxSY3ALtYAA==" width="720" height="540" alt="A young woman smiling while using her laptop" loading="lazy" decoding="async">
     </div>
 
     <div class="form-shell" id="tool">
+      <div class="locked" id="toolLock" hidden>
+        <h3>Your free CV tool opens after 7 quick questions</h3>
+        <p>It takes about 2 minutes. Your answers help us build Applywise.</p>
+        <a class="btn" href="#survey">Answer 7 quick questions (2 min)</a>
+      </div>
       <form id="applyForm" novalidate>
+        <div class="notice" id="openNote" hidden>Thank you, your answers are saved. Your free CV tool is open.</div>
         <div class="notice" id="usesNote" hidden></div>
 
         <div class="field-row" data-f="name">
@@ -611,16 +620,15 @@ footer{background:#0c2341;color:#cfdbe8;padding:26px 0}
 
         <div class="field-row" data-f="cv">
           <span class="legend" id="cvLegend">Your CV</span>
-          <p class="ai-note">Before you upload: Google's Gemini AI reads your CV to tailor it. We use Google's free AI service, so Google may use what you upload to improve its products, and people at Google may read it. Please remove anything you don't want shared, like your CNIC number or home address.</p>
           <div class="saved-cv" id="savedCv" hidden>
             <span>Using your saved CV: <b id="savedCvName"></b></span>
             <button type="button" class="link-btn" id="changeCv">Use a different CV</button>
           </div>
           <div id="cvPick">
-            <div class="hint">PDF or Word (.docx), up to 5 MB.</div>
+            <div class="hint">PDF, Word (.doc or .docx), RTF, ODT, TXT, CSV or a photo, up to 5 MB.</div>
             <div class="file" id="cvBox">
               <label class="pick" for="fCv">Choose file</label>
-              <input type="file" id="fCv" name="cv" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" aria-labelledby="cvLegend">
+              <input type="file" id="fCv" name="cv" accept=".pdf,.doc,.docx,.rtf,.odt,.txt,.csv,.jpg,.jpeg,.png,.webp,.heic,.heif,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/rtf,text/rtf,application/vnd.oasis.opendocument.text,text/plain,text/csv,image/*" aria-labelledby="cvLegend">
               <span class="name" id="cvName">No file chosen</span>
             </div>
           </div>
@@ -686,14 +694,9 @@ footer{background:#0c2341;color:#cfdbe8;padding:26px 0}
           </div>
         </div>
 
-        <div class="field-row" data-f="consent">
-          <label class="consent"><input type="checkbox" id="fConsent" name="consent" value="Yes">I agree that Applywise sends my CV to Google's Gemini AI to tailor it, saves my answers to the questions, and may email me about Applywise.</label>
-          <div class="err">Please tick this box so we can use your CV.</div>
-        </div>
-
         <button class="btn submit" type="submit" id="goBtn">Tailor my CV</button>
         <div class="form-error" id="formError" role="alert"></div>
-        <p class="privacy">Privacy: Applywise doesn't keep your CV. Google's Gemini AI reads it to tailor it, and on the free service Google may use it to improve its products. We save your answers to the questions and your contact details. Your CV is kept on this device so you don't need to upload it again.</p>
+        <p class="privacy">Privacy: Applywise doesn't keep your CV. An AI service (Google's Gemini) reads it to tailor it. We save your answers to the questions and your contact details. Your CV is kept on this device so you don't need to upload it again.</p>
       </form>
 
       <div class="working" id="working" hidden aria-live="polite">
@@ -736,7 +739,7 @@ footer{background:#0c2341;color:#cfdbe8;padding:26px 0}
 
 <footer><div class="container foot"><b>Applywise</b><span>Tailor your CV to every job. For job seekers in Pakistan.</span></div></footer>
 
-<div class="mobile-bar" id="mobileBar"><a class="btn" href="#apply">Tailor my CV free</a></div>
+<div class="mobile-bar" id="mobileBar"><a class="btn" href="#apply" data-cta="short">Tailor my CV free</a></div>
 
 <script>
 {
@@ -745,9 +748,13 @@ const LIB={
   pdf:'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.min.mjs',
   pdfWorker:'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/pdf.worker.min.mjs',
   mammoth:'https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.8.0/mammoth.browser.min.js',
+  jszip:'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js',
   jspdf:'https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js'
 };
 const MAX=5*1024*1024;
+const CV_TEXT_TYPES=['pdf','docx','doc','rtf','odt','txt','csv'];
+const CV_PHOTO_TYPES=['jpg','jpeg','png','webp','heic','heif'];
+const cvKind=f=>CV_TEXT_TYPES.includes(ext(f))?'text':(CV_PHOTO_TYPES.includes(ext(f))||(f.type||'').startsWith('image/'))?'photo':'';
 const FREE=3;
 const $=id=>document.getElementById(id);
 const store={
@@ -795,8 +802,124 @@ async function readCv(file){
     const r=await window.mammoth.extractRawText({arrayBuffer:buf});
     return String(r.value||'').replace(/\n{3,}/g,'\n\n').trim();
   }
+  if(e==='doc')return docToText(buf);
+  if(e==='rtf')return rtfToText(new TextDecoder('windows-1252').decode(buf));
+  if(e==='odt'){await loadScript(LIB.jszip);return odtToText(buf,window.JSZip);}
+  if(e==='txt'||e==='csv')return new TextDecoder('utf-8').decode(buf).replace(/^\uFEFF/,'').replace(/\r\n?/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
   throw new Error('type');
 }
+/* ---------- extra CV readers: old Word (.doc), RTF, ODT */
+/* Old Word (.doc): reads the text pieces out of the file, as Word 97-2003 stores them. */
+function docToText(buf){
+  const u8=new Uint8Array(buf),dv=new DataView(buf);
+  if(dv.getUint32(0,true)!==0xE011CFD0||dv.getUint32(4,true)!==0xE11AB1A1)throw new Error('not a .doc file');
+  const ss=1<<dv.getUint16(30,true),mss=1<<dv.getUint16(32,true);
+  const sec=n=>512+n*ss;
+  // sector allocation table, from the header list and any extra list sectors
+  const difat=[];for(let i=0;i<109;i++){const v=dv.getInt32(76+i*4,true);if(v>=0)difat.push(v);}
+  let dif=dv.getInt32(68,true),guard=0;
+  while(dif>=0&&guard++<1000){const per=ss/4-1;for(let i=0;i<per;i++){const v=dv.getInt32(sec(dif)+i*4,true);if(v>=0)difat.push(v);}dif=dv.getInt32(sec(dif)+per*4,true);}
+  const fat=[];difat.forEach(s=>{for(let i=0;i<ss/4;i++)fat.push(dv.getInt32(sec(s)+i*4,true));});
+  const chain=(start)=>{const out=[];let s=start,g=0;while(s>=0&&s<fat.length&&g++<100000){out.push(s);s=fat[s];}return out;};
+  const readChain=(start,size)=>{const c=chain(start),out=new Uint8Array(c.length*ss);c.forEach((s,i)=>out.set(u8.subarray(sec(s),sec(s)+ss),i*ss));return size==null?out:out.subarray(0,size);};
+  const dir=readChain(dv.getInt32(48,true));const ddv=new DataView(dir.buffer,dir.byteOffset,dir.byteLength);
+  const entries=[];
+  for(let o=0;o+128<=dir.length;o+=128){
+    const nl=ddv.getUint16(o+64,true);let name='';for(let i=0;i<Math.max(0,nl/2-1);i++)name+=String.fromCharCode(ddv.getUint16(o+i*2,true));
+    entries.push({name,type:dir[o+66],start:ddv.getInt32(o+116,true),size:ddv.getUint32(o+120,true)});
+  }
+  const root=entries[0];const cutoff=dv.getUint32(56,true)||4096;
+  const miniFat=[];{const mf=dv.getInt32(60,true);if(mf>=0){const b=readChain(mf);const bd=new DataView(b.buffer,b.byteOffset,b.byteLength);for(let i=0;i<b.length/4;i++)miniFat.push(bd.getInt32(i*4,true));}}
+  const miniStream=root&&root.start>=0?readChain(root.start,root.size):new Uint8Array(0);
+  const stream=name=>{
+    const e=entries.find(x=>x.name===name&&x.type===2);if(!e)return null;
+    if(e.size>=cutoff)return readChain(e.start,e.size);
+    const out=new Uint8Array(e.size);let s=e.start,p=0,g=0;
+    while(s>=0&&p<e.size&&g++<100000){const n=Math.min(mss,e.size-p);out.set(miniStream.subarray(s*mss,s*mss+n),p);p+=n;s=miniFat[s];}
+    return out;
+  };
+  const wd=stream('WordDocument');if(!wd)throw new Error('no WordDocument');
+  const w=new DataView(wd.buffer,wd.byteOffset,wd.byteLength);
+  if(w.getUint16(0,true)!==0xA5EC)throw new Error('not Word 97-2003');
+  const table=stream((w.getUint16(10,true)&0x0200)?'1Table':'0Table');if(!table)throw new Error('no table');
+  const t=new DataView(table.buffer,table.byteOffset,table.byteLength);
+  // find the piece table (Clx) through the FIB
+  const csw=w.getUint16(32,true);const fibRgLwOff=34+csw*2;const cslw=w.getUint16(fibRgLwOff,true);
+  const fcLcbOff=fibRgLwOff+2+cslw*4+2;const fcClx=w.getUint32(fcLcbOff+66*4,true),lcbClx=w.getUint32(fcLcbOff+66*4+4,true);
+  let p=fcClx,end=fcClx+lcbClx;
+  while(p<end&&table[p]===1){p+=3+t.getUint16(p+1,true);}
+  if(table[p]!==2)throw new Error('no piece table');
+  const lcb=t.getUint32(p+1,true);const pl=p+5;const n=(lcb-4)/12;
+  const dec1252=new TextDecoder('windows-1252'),dec16=new TextDecoder('utf-16le');
+  let text='';
+  for(let i=0;i<n;i++){
+    const cp0=t.getUint32(pl+i*4,true),cp1=t.getUint32(pl+(i+1)*4,true);const len=cp1-cp0;
+    const fcRaw=t.getUint32(pl+(n+1)*4+i*8+2,true);
+    const compressed=(fcRaw&0x40000000)!==0;const fc=fcRaw&0x3FFFFFFF;
+    text+=compressed?dec1252.decode(wd.subarray(fc/2,fc/2+len)):dec16.decode(wd.subarray(fc,fc+len*2));
+  }
+  // drop field codes (keep what fields show), then turn Word marks into plain lines
+  let out='',depth=[];
+  for(const ch of text){
+    if(ch==='\x13'){depth.push('code');continue;}
+    if(ch==='\x14'){if(depth.length)depth[depth.length-1]='result';continue;}
+    if(ch==='\x15'){depth.pop();continue;}
+    if(depth.length&&depth[depth.length-1]==='code')continue;
+    out+=ch;
+  }
+  return out.replace(/\r|\x0b|\x0c|\x07/g,'\n').replace(/[\x00-\x08\x0e-\x1f]/g,'').replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
+}
+
+/* RTF: keeps the words, drops the formatting codes. */
+function rtfToText(s){
+  const skipDest=/^(fonttbl|colortbl|stylesheet|info|pict|header|footer|headerl|headerr|footerl|footerr|listtable|listoverridetable|rsidtbl|generator|xmlnstbl|themedata|colorschememapping|latentstyles|datastore|mmathPr|pgdsctbl|fldinst|object|shppict|nonshppict)$/;
+  const stack=[];let skip=false,uc=1,out='',i=0,pendingSkip=0;
+  while(i<s.length){
+    const c=s[i];
+    if(c==='{'){stack.push({skip,uc});i++;continue;}
+    if(c==='}'){const st=stack.pop()||{skip:false,uc:1};skip=st.skip;uc=st.uc;i++;continue;}
+    if(c==='\\'){
+      const n=s[i+1];
+      if(n==='\\'||n==='{'||n==='}'){if(!skip)out+=n;i+=2;continue;}
+      if(n==='*'){skip=true;i+=2;continue;}
+      if(n==="'"){const hex=s.substr(i+2,2);if(pendingSkip>0)pendingSkip--;else if(!skip)out+=new TextDecoder('windows-1252').decode(new Uint8Array([parseInt(hex,16)]));i+=4;continue;}
+      if(n==='~'){if(!skip)out+=' ';i+=2;continue;}
+      if(n==='-'||n==='_'){i+=2;continue;}
+      const m=/^\\([a-zA-Z]+)(-?\d+)? ?/.exec(s.slice(i,i+40));
+      if(!m){i+=2;continue;}
+      const word=m[1],arg=m[2];i+=m[0].length;
+      if(skipDest.test(word)){skip=true;continue;}
+      if(skip)continue;
+      if(word==='par'||word==='line'||word==='row'||word==='sect'||word==='page')out+='\n';
+      else if(word==='tab'||word==='cell')out+='\t';
+      else if(word==='uc')uc=Number(arg)||1;
+      else if(word==='u'){let v=Number(arg);if(v<0)v+=65536;out+=String.fromCharCode(v);pendingSkip=uc;}
+      else if(word==='bullet')out+='•';
+      else if(word==='emdash'||word==='endash')out+='-';
+      else if(word==='lquote'||word==='rquote')out+="'";
+      else if(word==='ldblquote'||word==='rdblquote')out+='"';
+      continue;
+    }
+    if(c==='\r'||c==='\n'){i++;continue;}
+    if(pendingSkip>0){pendingSkip--;i++;continue;}
+    if(!skip)out+=c;
+    i++;
+  }
+  return out.replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
+}
+
+/* ODT (LibreOffice / OpenOffice): reads content.xml inside the file. */
+async function odtToText(buf,JSZip){
+  const zip=await JSZip.loadAsync(buf);const f=zip.file('content.xml');if(!f)throw new Error('no content');
+  const xml=await f.async('string');
+  const body=xml.replace(/<text:tab\/>/g,'\t').replace(/<text:line-break\/>/g,'\n')
+    .replace(/<text:s(?: text:c="(\d+)")?\/>/g,(m,n)=>' '.repeat(Number(n)||1))
+    .replace(/<\/text:(p|h)>/g,'\n').replace(/<text:list-item>/g,'- ')
+    .replace(/<[^>]+>/g,'');
+  const unesc=x=>x.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&quot;/g,'"').replace(/&apos;/g,"'").replace(/&#(\d+);/g,(m,d)=>String.fromCharCode(d)).replace(/&amp;/g,'&');
+  return unesc(body).replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n').trim();
+}
+
 function b64(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]||'');r.onerror=()=>rej(r.error);r.readAsDataURL(file);});}
 
 /* Photos are made smaller before sending, so the upload is fast on mobile data. */
@@ -846,13 +969,26 @@ function showUses(){
   showSaved();showUses();
 })();
 
+/* The CV tool opens once the 7-question survey is sent (remembered on this device). */
+function setToolLock(){
+  const done=!!store.get('surveyDone');
+  $('toolLock').hidden=done;
+  if(!done)form.hidden=true;else if($('working').hidden&&$('result').hidden)form.hidden=false;
+  $('unlockNote').hidden=done;
+  document.querySelectorAll('[data-cta]').forEach(a=>{
+    a.setAttribute('href',done?'#apply':'#survey');
+    a.textContent=done?'Tailor my CV free':(a.dataset.cta==='long'?'Answer 7 quick questions (2 min) to unlock your free CV':'Get my free CV');
+  });
+}
+setToolLock();
+
 $('changeCv').addEventListener('click',()=>{cvState=null;store.del('cv');showSaved();$('fCv').value='';setFileLabel($('fCv'),$('cvBox'),$('cvName'));});
 
 $('fCv').addEventListener('change',()=>{
   const input=$('fCv');setFileLabel(input,$('cvBox'),$('cvName'));row('cv').classList.remove('bad');
   const f=input.files[0];pendingCv=null;cvReading=null;
   if(!f)return;
-  if(!['pdf','docx'].includes(ext(f))||f.size>MAX)return;
+  if(cvKind(f)!=='text'||f.size>MAX)return;
   // start reading right away, while the visitor fills in the rest
   cvReading=readCv(f).then(text=>{pendingCv={file:f,text};return pendingCv;}).catch(()=>null);
 });
@@ -885,8 +1021,7 @@ form.addEventListener('submit',async e=>{
   const cvErr=$('cvErr');
   if(!(cvState&&cvState.text)){
     if(!cvFile){cvErr.textContent='Please add your CV.';bad.push('cv');}
-    else if(ext(cvFile)==='doc'){cvErr.textContent='Please save your CV as .docx or PDF. Old .doc files cannot be read.';bad.push('cv');}
-    else if(!['pdf','docx'].includes(ext(cvFile))){cvErr.textContent='Please use a PDF or Word (.docx) file.';bad.push('cv');}
+    else if(!cvKind(cvFile)){cvErr.textContent='Please use a PDF, Word, RTF, ODT, TXT or CSV file, or a photo of your CV.';bad.push('cv');}
     else if(cvFile.size>MAX){cvErr.textContent='This file is over 5 MB. Please send a smaller file.';bad.push('cv');}
   }
   const jobErr=$('jobErr');
@@ -894,7 +1029,6 @@ form.addEventListener('submit',async e=>{
   else if(jobFile&&ext(jobFile)!=='pdf'&&!(jobFile.type||'').startsWith('image/')&&!['jpg','jpeg','png','webp','heic','heif'].includes(ext(jobFile))){jobErr.textContent='Please use a photo or a PDF of the job ad.';bad.push('job');}
   else if(jobFile&&jobFile.size>MAX*2){jobErr.textContent='This file is over 10 MB. Please send a smaller file.';bad.push('job');}
   if(askQ)['sameCv','hard','wouldPay','plan'].forEach(n=>{if(!pick(n))bad.push(n);});
-  if(!$('fConsent').checked)bad.push('consent');
 
   if(bad.length){
     bad.forEach(n=>row(n).classList.add('bad'));
@@ -908,13 +1042,23 @@ form.addEventListener('submit',async e=>{
   showWorking();
   try{
     // 1. CV text
-    let cvText,cvData='',cvMime='',cvName='';
+    let cvText='',cvName='',cvFileData=null;
     if(cvState&&cvState.text){cvText=cvState.text;cvName=cvState.name;}
+    else if(cvKind(cvFile)==='photo'){
+      /* A photo of the CV: made smaller here, then the AI reads its text. It is not saved. */
+      cvName=cvFile.name;
+      const small=await shrinkImage(cvFile);
+      const e=ext(cvFile);const mime=(cvFile.type&&cvFile.type.startsWith('image/'))?cvFile.type:(e==='heic'||e==='heif'?'image/'+e:'image/jpeg');
+      cvFileData=small||(cvFile.size<=MAX?{data:await b64(cvFile),mime}:null);
+      if(!cvFileData)throw userErr('We could not open this photo. Please try a JPG or PNG, or a PDF or Word file.','cv');
+    }
     else{
       const got=(cvReading?await cvReading:null)||await readCv(cvFile).then(text=>({file:cvFile,text})).catch(()=>null);
-      if(!got){throw userErr('We could not open this CV file. Please try a PDF made from Word, or a .docx file.','cv');}
-      if(got.text.length<200){throw userErr('Your CV looks like a scan or a picture, so we cannot read the text. Please upload a PDF made from Word, or a .docx file.','cv');}
-      cvText=got.text;cvName=cvFile.name;cvMime=cvFile.type||(ext(cvFile)==='pdf'?'application/pdf':'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+      cvName=cvFile.name;
+      if(got&&got.text.length>=200)cvText=got.text;
+      else if(ext(cvFile)==='pdf')cvFileData={data:await b64(cvFile),mime:'application/pdf'}; /* scanned PDF: the AI reads it */
+      else if(!got)throw userErr('We could not open this CV file. Please try saving it as a PDF, or send a photo of it.','cv');
+      else throw userErr('We could not find enough text in this CV file. Please try a PDF, or send a photo of it.','cv');
     }
     step('read','done');step('job','on');
     // 2. Job ad
@@ -926,7 +1070,7 @@ form.addEventListener('submit',async e=>{
     }
     step('job','done');step('write','on');
     // 3. Tailor
-    const payload={action:'tailor',name,email,whatsapp:wa,answers,consent:'Yes',cvText,cvName,cvMime,cvData,jobText,jobFile:job,page:'applywise-test'};
+    const payload={action:'tailor',name,email,whatsapp:wa,answers,consent:'Privacy line shown',cvText,cvName,cvFile:cvFileData,jobText,jobFile:job,page:'applywise-test'};
     const res=await send(payload);
     if(res&&res.saved&&answers){store.set('answered',true);answersSent=true;}
     if(!res||!res.ok){
@@ -934,7 +1078,7 @@ form.addEventListener('submit',async e=>{
       throw userErr(res&&res.message||'Something went wrong. Please try again.',res&&res.error);
     }
     // success
-    if(!(cvState&&cvState.text)){cvState={name:cvName,size:cvFile.size,text:cvText};store.set('cv',cvState);}
+    if(!(cvState&&cvState.text)&&(cvText||res.cvText)){cvState={name:cvName,size:cvFile.size,text:cvText||res.cvText};store.set('cv',cvState);}
     if(answers)store.set('answered',true);
     store.set('uses',FREE-(Number(res.usesLeft)>=0?Number(res.usesLeft):FREE-uses()-1));
     lastResult=res;
@@ -951,7 +1095,7 @@ form.addEventListener('submit',async e=>{
 function saveAnswersOnly(reason){
   const a=pendingAnswers;if(!a||!a.answers||answersSent)return;
   answersSent=true;
-  send({action:'survey',name:a.name,email:a.email,whatsapp:a.whatsapp,answers:a.answers,consent:'Yes',reason:String(reason).slice(0,150),page:'applywise-test'})
+  send({action:'survey',name:a.name,email:a.email,whatsapp:a.whatsapp,answers:a.answers,consent:'Privacy line shown',reason:String(reason).slice(0,150),page:'applywise-test'})
     .then(r=>{if(r&&r.saved)store.set('answered',true);}).catch(()=>{});
 }
 function userErr(message,field){const e=new Error(message);e.user=true;e.field=field;return e;}
@@ -1160,6 +1304,8 @@ form.addEventListener('submit',async e=>{
     if(!res||!res.saved)throw new Error('not saved');
     successBox.innerHTML='<strong>Thank you for your time.</strong><br>Your answers have been sent and will help shape Applywise. If you shared your WhatsApp number, we will let you know when it is ready.<br><a class="btn" href="#apply">Now tailor your CV free</a>';
     successBox.querySelector('a').addEventListener('click',ev=>{ev.preventDefault();document.getElementById('apply').scrollIntoView({behavior:'smooth',block:'start'});});
+    store.set('surveyDone',true);setToolLock();$('openNote').hidden=false;
+    setTimeout(()=>document.getElementById('apply').scrollIntoView({behavior:'smooth',block:'start'}),1800);
     /* Carry the name and WhatsApp into the CV tool, so nobody types them twice */
     const tool=document.getElementById('applyForm');
     if(tool){
