@@ -420,7 +420,7 @@ footer{background:#0c2341;color:#cfdbe8;padding:26px 0}
       <div class="step"><div class="art" aria-hidden="true">
         <div class="doc"><b>Ayesha Khan</b><span class="role">Marketing Executive candidate</span><span class="h">Experience</span>Ran <mark>Meta Ads</mark> campaigns<br>Focused on <mark>lead generation</mark><br>Sent <mark>weekly reporting</mark></div>
         <span class="badge-ok">3 of 3 skills</span>
-      </div><div class="n">3</div><h3>Get a CV for that job</h3><p>Your CV is rewritten for that job, in a simple format that ATS software, AI tools and recruiters can all read. Download it as a PDF.</p></div>
+      </div><div class="n">3</div><h3>Get a CV for that job</h3><p>Your CV is rewritten for that job, in a simple format that ATS software, AI tools and recruiters can all read. Download it as a Word file you can edit, or as a PDF.</p></div>
     </div>
   </div>
 </section>
@@ -724,7 +724,8 @@ footer{background:#0c2341;color:#cfdbe8;padding:26px 0}
           <p>We did not add them. If you really have these skills, add them to your CV and tailor it again.</p>
         </div>
         <div class="r-actions">
-          <button class="btn" type="button" id="dlPdf">Download PDF</button>
+          <button class="btn" type="button" id="dlDocx">Download Word (edit it)</button>
+          <button class="btn-light" type="button" id="dlPdf">Download PDF</button>
           <button class="btn-light" type="button" id="againBtn">Tailor for another job</button>
         </div>
         <p class="uses" id="usesLeft"></p>
@@ -1119,7 +1120,8 @@ function showWorking(){
   const t0=Date.now();$('elapsed').textContent='0';
   clearInterval(timer);timer=setInterval(()=>{$('elapsed').textContent=Math.round((Date.now()-t0)/1000);},1000);
   $('tool').scrollIntoView({behavior:'smooth',block:'start'});
-  loadScript(LIB.jspdf).catch(()=>{}); // ready for the download button
+  loadScript(LIB.jspdf).catch(()=>{}); // ready for the download buttons
+  loadScript(LIB.jszip).catch(()=>{});
 }
 function hideWorking(){clearInterval(timer);$('working').hidden=true;form.hidden=false;}
 
@@ -1162,6 +1164,59 @@ $('againBtn').addEventListener('click',()=>{
   form.elements.jobText.value='';$('fJob').value='';setFileLabel($('fJob'),$('jobBox'),$('jobName'));
   $('questions').hidden=!!store.get('answered');showSaved();
   row('job').scrollIntoView({behavior:'smooth',block:'center'});
+});
+
+/* ---------- Word (.docx): an editable CV with real headings and bullets */
+async function makeDocxBlob(cv,JSZip){
+  const x=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g,'');
+  const run=(t,o)=>{o=o||{};return '<w:r><w:rPr>'+(o.b?'<w:b/>':'')+(o.color?'<w:color w:val="'+o.color+'"/>':'')+'<w:sz w:val="'+(o.sz||21)+'"/></w:rPr><w:t xml:space="preserve">'+x(t)+'</w:t></w:r>';};
+  const para=(inner,pPr)=>'<w:p><w:pPr>'+(pPr||'')+'</w:pPr>'+inner+'</w:p>';
+  const sp=(before,after)=>'<w:spacing w:before="'+before+'" w:after="'+after+'"/>';
+  const body=[];
+  body.push(para(run(cv.name,{b:true,sz:40,color:'102B50'}),sp(0,40)));
+  if(cv.headline)body.push(para(run(cv.headline,{sz:23}),sp(0,40)));
+  if(cv.contact&&cv.contact.length)body.push(para(run(cv.contact.join('  |  '),{sz:19,color:'444444'}),sp(0,120)));
+  const heading=t=>body.push(para(run(String(t).toUpperCase(),{b:true,sz:22,color:'102B50'}),'<w:pStyle w:val="Heading1"/><w:keepNext/><w:pBdr><w:bottom w:val="single" w:sz="6" w:space="2" w:color="BFBFBF"/></w:pBdr>'+sp(220,80)));
+  const text=t=>body.push(para(run(t),sp(0,60)));
+  const bullet=t=>body.push(para(run(t),'<w:numPr><w:ilvl w:val="0"/><w:numId w:val="1"/></w:numPr>'+sp(0,40)));
+  const roleLine=(left,right)=>body.push(para(run(left,{b:true})+(right?'<w:r><w:tab/></w:r>'+run(right):''),'<w:keepNext/><w:tabs><w:tab w:val="right" w:pos="9638"/></w:tabs>'+sp(100,40)));
+  if(cv.summary){heading('Summary');text(cv.summary);}
+  if(cv.skills&&cv.skills.length){heading('Skills');text(cv.skills.join(', '));}
+  if(cv.experience&&cv.experience.length){heading('Experience');cv.experience.forEach(r=>{
+    roleLine([r.role,r.company,r.location].filter(Boolean).join(', '),r.dates);(r.bullets||[]).forEach(bullet);});}
+  if(cv.education&&cv.education.length){heading('Education');cv.education.forEach(r=>{
+    roleLine([r.degree,r.school].filter(Boolean).join(', '),r.dates);if(r.details)text(r.details);});}
+  (cv.sections||[]).forEach(s=>{heading(s.title);(s.items||[]).forEach(bullet);});
+  const W='xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"';
+  const doc='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document '+W+'><w:body>'+body.join('')+
+    '<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1000" w:right="1134" w:bottom="1000" w:left="1134" w:header="567" w:footer="567" w:gutter="0"/></w:sectPr></w:body></w:document>';
+  const styles='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles '+W+'><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri" w:eastAsia="Calibri" w:cs="Calibri"/><w:sz w:val="21"/><w:szCs w:val="21"/><w:lang w:val="en-GB"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="60" w:line="264" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>'+
+    '<w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/><w:qFormat/></w:style>'+
+    '<w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:next w:val="Normal"/><w:qFormat/><w:pPr><w:outlineLvl w:val="0"/></w:pPr></w:style></w:styles>';
+  const numbering='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:numbering '+W+'><w:abstractNum w:abstractNumId="0"><w:multiLevelType w:val="singleLevel"/><w:lvl w:ilvl="0"><w:start w:val="1"/><w:numFmt w:val="bullet"/><w:lvlText w:val="\u2022"/><w:lvlJc w:val="left"/><w:pPr><w:ind w:left="360" w:hanging="240"/></w:pPr><w:rPr><w:rFonts w:ascii="Calibri" w:hAnsi="Calibri"/></w:rPr></w:lvl></w:abstractNum><w:num w:numId="1"><w:abstractNumId w:val="0"/></w:num></w:numbering>';
+  const ct='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/><Override PartName="/word/numbering.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml"/><Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>';
+  const rels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>';
+  const docRels='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/numbering" Target="numbering.xml"/></Relationships>';
+  const core='<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:title>'+x((cv.name||'')+' CV')+'</dc:title></cp:coreProperties>';
+  const zip=new JSZip();
+  zip.file('[Content_Types].xml',ct);zip.file('_rels/.rels',rels);zip.file('word/document.xml',doc);
+  zip.file('word/_rels/document.xml.rels',docRels);zip.file('word/styles.xml',styles);zip.file('word/numbering.xml',numbering);zip.file('docProps/core.xml',core);
+  return zip.generateAsync({type:'blob',mimeType:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+}
+
+$('dlDocx').addEventListener('click',async()=>{
+  if(!lastResult)return;
+  const btn=$('dlDocx');const label='Download Word (edit it)';btn.disabled=true;btn.textContent='Preparing Word file...';
+  try{
+    await loadScript(LIB.jszip);
+    const blob=await makeDocxBlob(lastResult.cv,window.JSZip);
+    const name=String(lastResult.cv.name||'CV').replace(/[^A-Za-z0-9]+/g,'_').replace(/^_|_$/g,'')||'CV';
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name+'_tailored_CV.docx';
+    document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},4000);
+    btn.disabled=false;btn.textContent=label;
+  }catch(e){
+    btn.disabled=false;btn.textContent='Word file failed. Please use PDF.';
+  }
 });
 
 /* ---------- PDF: real text, so ATS software can read it */
