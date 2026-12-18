@@ -321,6 +321,37 @@ footer{background:#0c2341;color:#cfdbe8;padding:26px 0}
   footer{padding-bottom:96px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mobile-bar{transition:none}}
+/* 7-question survey, same as the original Applywise page */
+#survey .survey-layout{display:grid;grid-template-columns:.75fr 1.25fr;gap:52px;align-items:start}
+#survey .survey-intro h2{font-size:40px;line-height:1.15;margin:12px 0 14px}
+#survey .survey-intro p{font-size:18px;line-height:1.7}
+#survey .survey-intro ul{padding-left:20px;margin:16px 0 0}
+#survey .survey-intro li{font-size:16px;color:var(--text);margin:6px 0}
+#survey .survey-shell{background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 16px 40px rgba(16,43,80,.07);overflow:hidden}
+#survey .survey-head{background:#f6f9fc;border-bottom:1px solid var(--line);padding:24px 28px}
+#survey .survey-head h3{font-size:23px;margin:6px 0 4px}
+#survey .survey-head p{font-size:15px;margin:0}
+#survey .formbody{padding:26px 28px}
+#survey .q{padding-bottom:22px;margin-bottom:22px;border-bottom:1px solid #e9eef4}
+#survey .q h4{font-size:17px;line-height:1.4;color:var(--ink);margin:0 0 10px}
+#survey .q.missing h4{color:#a3303b}
+#survey .q.missing .opts label{border-color:#e7b9bd}
+#survey .hint{font-size:14px;color:var(--muted);margin:-4px 0 10px}
+#survey .opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#survey .opts label{display:flex;gap:10px;align-items:flex-start;padding:11px 12px;background:#fafbfd;border:1px solid #e1e8f0;border-radius:7px;font-size:15px;line-height:1.45;color:var(--text);cursor:pointer}
+#survey .opts label:hover{border-color:#a9c2dd;background:#f4f8fd}
+#survey .opts input{accent-color:var(--blue);margin:3px 0 0;width:16px;height:16px;flex:0 0 16px}
+#survey .cap-msg{display:none;font-size:14px;color:#a3303b;margin:8px 0 0}
+#survey .field{width:100%;border:1px solid #d3dde8;border-radius:6px;padding:12px;font:inherit;font-size:16px;margin:8px 0 0}
+#survey .field:focus{outline:2px solid #b9d3ee;border-color:var(--blue)}
+#survey .submit{width:100%}
+#survey .error{display:none;color:#a3303b;font-size:15px;margin-top:12px}
+#survey .success{display:none;background:var(--green-bg);border:1px solid #bfe2d3;border-radius:8px;padding:16px;margin-bottom:20px;font-size:16px;line-height:1.6;color:#1d5a44}
+#survey .privacy{font-size:14px;line-height:1.6;color:var(--muted);margin:14px 0 0}
+#survey .survey-photo{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:12px;margin-top:24px;background:#e6edf5}
+@media (min-width:981px){#survey .survey-intro{position:sticky;top:100px}}
+@media (max-width:980px){#survey .survey-photo{max-width:520px}#survey .survey-layout{grid-template-columns:1fr;gap:30px}}
+@media (max-width:700px){#survey .survey-photo{display:none}#survey .survey-intro h2{font-size:31px}#survey .survey-head,#survey .formbody{padding:20px 16px}#survey .opts{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -437,6 +468,109 @@ footer{background:#0c2341;color:#cfdbe8;padding:26px 0}
         <li><b>Keeps a clean, simple layout</b><span>No tables, columns or pictures that software can't read.</span></li>
         <li><b>Stays true to you</b><span>Only your real experience. Nothing is made up.</span></li>
       </ul>
+    </div>
+  </div>
+</section>
+
+<section class="content soft" id="survey">
+  <div class="container survey-layout">
+    <div class="survey-intro">
+      <div class="eyebrow">Your experience matters</div>
+      <h2>Tell us about your job search.</h2>
+      <p>Whether you're looking for your first job, currently unemployed or hoping to move into a better role, we want to hear from you. There are no right or wrong answers.</p>
+      <ul><li>About 3 minutes to complete</li><li>No CV upload needed</li><li>Contact details are optional</li></ul>
+      <img class="survey-photo" src="data:image/webp;base64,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Y2JvcqJnYWN0aW9uc4KiZmFjdGlvbmtjMnBhLm9wZW5lZGpwYXJhbWV0ZXJzoWtpbmdyZWRpZW50c4GiY3VybHgtc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5pbmdyZWRpZW50LnYzZGhhc2hYIAvwMP/RUJdv8wyDNLAgopKjQOKOMJlCiRdIvEhPt4+qpGZhY3Rpb254HWNvbS5hbnRocm9waWMuY2xhdWRlLnByb3ZpZGVkanBhcmFtZXRlcnOheB9jb20uYW50aHJvcGljLm9yaWdpbi1jb25maWRlbmNlZ3Vua25vd25rZGVzY3JpcHRpb254ZkNsYXVkZSBwcm92aWRlZCB0aGlzIGZpbGUgYXQgdGhlIHJlcXVlc3Qgb2YgYSB1c2VyIGFuZCBtYXkgaGF2ZSBjcmVhdGVkIG9yIG1vZGlmaWVkIHRoZSBmaWxlIGNvbnRlbnRzLm1zb2Z0d2FyZUFnZW50oWRuYW1lZkNsYXVkZXJhbGxBY3Rpb25zSW5jbHVkZWT1AAAAyGp1bWIAAABAanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5oYXNoLmRhdGEAAAAAGGMyc2hX39g4gN61szn302ovxTQ+AAAAgGNib3KlY2FsZ2ZzaGEyNTZjcGFkTAAAAAAAAAAAAAAAAGRoYXNoWCASXGdTzRhEWF7BYvOruk396WshliPndo7Mtl6GYXzqYGRuYW1lbmp1bWJmIG1hbmlmZXN0amV4Y2x1c2lvbnOBomVzdGFydBksAGZsZW5ndGgZFocAAAI+anVtYgAAACdqdW1kYzJjbAARABCAAACqADibcQNjMnBhLmNsYWltLnYyAAAAAg9jYm9ypWNhbGdmc2hhMjU2aXNpZ25hdHVyZXhNc2VsZiNqdW1iZj0vYzJwYS91cm46YzJwYTozOGE5MTVjMi03MTY4LTQzYTctODA3Yy1hNTg1NmQxMzhlMGQvYzJwYS5zaWduYXR1cmVqaW5zdGFuY2VJRHgseG1wOmlpZDoyOWUzMmZiYi00ODA1LTRhYjYtYjYxZS03NDFjMzJkMTA0MGNyY3JlYXRlZF9hc3NlcnRpb25zg6JjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggC/Aw/9FQl2/zDIM0sCCikqNA4o4wmUKJF0i8SE+3j6qiY3VybHgqc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5hY3Rpb25zLnYyZGhhc2hYIJVyahkcVJXwz1uglvz6xnPQ7NW6d9AkujgHNDb2L09aomN1cmx4KXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaGFzaC5kYXRhZGhhc2hYIKH4FBM7XryNwYMJC6AkzeBBArG6mTPijhE2lKjlONHldGNsYWltX2dlbmVyYXRvcl9pbmZvo2RuYW1lb0FudGhyb3BpYyBGaWxlc2d2ZXJzaW9uZTEuMC4wa3NwZWNWZXJzaW9uZTIuNC4wAAAQOGp1bWIAAAAoanVtZGMyY3MAEQAQgAAAqgA4m3EDYzJwYS5zaWduYXR1cmUAAAAQCGNib3LShFkCEqIBJhghWQIKMIICBjCCAY2gAwIBAgIUQOWgCu7COdC+uIP6BkIFPWdVEwAwCgYIKoZIzj0EAwMwSTEXMBUGA1UEChMOQW50aHJvcGljLCBQQkMxLjAsBgNVBAMTJUFudGhyb3BpYyBDb250ZW50IENyZWRlbnRpYWxzIFJvb3QgQ0EwHhcNMjYwODA3MTg0MzU2WhcNMjgwODA2MTk0MzU2WjBEMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEpMCcGA1UEAxMgQW50aHJvcGljIENsYXVkZSBDb250ZW50IFNpZ25pbmcwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAASYegpry1AYBRTVNL1CpTlbROnY3dey+UrsF9C3phYrATN3ZHf93Mo8RQN0KOUuOn19P4oWNFWe5n2/She9N7eTo1gwVjAOBgNVHQ8BAf8EBAMCB4AwFQYDVR0lBA4wDAYKKwYBBAGD6F4CATAMBgNVHRMBAf8EAjAAMB8GA1UdIwQYMBaAFM5R4gSBTmRbI/jjxM+aPpzB11zCMAoGCCqGSM49BAMDA2cAMGQCMDFzHRSeAXrSy1WOzkbhPZ6Km2wGTmZ/2gK18k8BQGXyqz88Rdrz6CTX9flAnYNVxgIwcF9c3fVhqmJKpi+UhasNUMko69cyX6STPfta3Q8EjyzDjzoyrol46FP6VFHhvUcJoWNwYWRZDZ4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAD2WEDz7XnySINtiiu5eamAbx2HjHrw8w6djuJYxRuDYXy7eAe+2brixCPEMPdoau4n+lS/G5wc9tyBguYhxSY3ALtYAA==" width="720" height="540" alt="A young woman smiling while using her laptop on a sofa" loading="lazy" decoding="async">
+    </div>
+
+    <div class="survey-shell">
+      <div class="survey-head"><div class="eyebrow">Applywise research</div><h3>Help shape the support job seekers need.</h3><p>Your answers will help us understand which challenges matter most.</p></div>
+      <div class="formbody">
+        <form id="researchForm" novalidate>
+          <div class="success" id="successMsg" role="status"></div>
+
+          <div class="q" data-q="q1"><h4>1. Which best describes your current situation?</h4><div class="opts">
+            <label><input type="radio" name="q1" value="Student">Student</label>
+            <label><input type="radio" name="q1" value="Fresh graduate">Fresh graduate</label>
+            <label><input type="radio" name="q1" value="Working professional looking for a better job">Working professional looking for a better job</label>
+            <label><input type="radio" name="q1" value="Unemployed and looking for a job">Unemployed and looking for a job</label>
+            <label><input type="radio" name="q1" value="Not currently looking for a job">Not currently looking for a job</label>
+          </div></div>
+
+          <div class="q" data-q="q2"><h4>2. Where are you in your job search?</h4><div class="opts">
+            <label><input type="radio" name="q2" value="Just starting my job search">Just starting my job search</label>
+            <label><input type="radio" name="q2" value="Actively applying for jobs">Actively applying for jobs</label>
+            <label><input type="radio" name="q2" value="Applying, but not getting interview calls">Applying, but not getting interview calls</label>
+            <label><input type="radio" name="q2" value="Getting interviews, but not getting selected">Getting interviews, but not getting selected</label>
+            <label><input type="radio" name="q2" value="Looking to change my current job">Looking to change my current job</label>
+            <label><input type="radio" name="q2" value="Not currently searching">Not currently searching</label>
+          </div></div>
+
+          <div class="q" data-q="q3"><h4>3. How many jobs have you applied for in the past 30 days?</h4><div class="opts">
+            <label><input type="radio" name="q3" value="None">None</label>
+            <label><input type="radio" name="q3" value="1–5">1 to 5</label>
+            <label><input type="radio" name="q3" value="6–10">6 to 10</label>
+            <label><input type="radio" name="q3" value="11–20">11 to 20</label>
+            <label><input type="radio" name="q3" value="More than 20">More than 20</label>
+          </div></div>
+
+          <div class="q" data-q="q4"><h4>4. What is the hardest part of preparing a job application?</h4><div class="hint">Select all that apply.</div><div class="opts">
+            <label><input type="checkbox" name="q4" value="Creating or improving my CV / Resume">Creating or improving my CV or resume</label>
+            <label><input type="checkbox" name="q4" value="Customising my CV for a specific job">Customising my CV for a specific job</label>
+            <label><input type="checkbox" name="q4" value="Writing a cover letter">Writing a cover letter</label>
+            <label><input type="checkbox" name="q4" value="Understanding job requirements">Understanding job requirements</label>
+            <label><input type="checkbox" name="q4" value="Preparing interview questions and answers">Preparing interview questions and answers</label>
+            <label><input type="checkbox" name="q4" value="Presenting my skills and experience effectively">Presenting my skills and experience effectively</label>
+          </div></div>
+
+          <div class="q" data-q="q5"><h4>5. Which tools do you currently use for job applications?</h4><div class="hint">Select all that apply.</div><div class="opts" id="q5opts">
+            <label><input type="checkbox" name="q5" value="ChatGPT or other AI tools">ChatGPT or other AI tools</label>
+            <label><input type="checkbox" name="q5" value="Canva or online CV makers">Canva or online CV makers</label>
+            <label><input type="checkbox" name="q5" value="MS Word or Google Docs">MS Word or Google Docs</label>
+            <label><input type="checkbox" name="q5" value="YouTube or Google Search">YouTube or Google Search</label>
+            <label><input type="checkbox" name="q5" value="Professional CV writing services">Professional CV writing services</label>
+            <label><input type="checkbox" name="q5" value="Friends or colleagues">Friends or colleagues</label>
+            <label><input type="checkbox" name="q5" value="I don't currently use any tools" data-none>I don't currently use any tools</label>
+          </div></div>
+
+          <div class="q" data-q="q6"><h4>6. If these tools were available, which would help you most?</h4><div class="hint">Select up to 2 options.</div><div class="opts capped" data-max="2">
+            <label><input type="checkbox" name="q6" value="Resume / CV Builder">CV or resume builder</label>
+            <label><input type="checkbox" name="q6" value="CV review and improvement suggestions">CV review and improvement suggestions</label>
+            <label><input type="checkbox" name="q6" value="CV customised for a specific job">CV customised for a specific job</label>
+            <label><input type="checkbox" name="q6" value="Cover Letter Writer">Cover letter writer</label>
+            <label><input type="checkbox" name="q6" value="Job description analysis">Job description analysis</label>
+            <label><input type="checkbox" name="q6" value="Job-specific interview questions and suggested answers">Job-specific interview questions and suggested answers</label>
+          </div><p class="cap-msg" id="capMsg">You can pick up to 2 options. Untick one to choose another.</p></div>
+
+          <div class="q" data-q="q7"><h4>7. Have you ever paid for a career-related tool or service?</h4><div class="opts">
+            <label><input type="radio" name="q7" value="Paid before and would consider paying again">Paid before, and would consider paying again</label>
+            <label><input type="radio" name="q7" value="Paid before, but would not pay again">Paid before, but would not pay again</label>
+            <label><input type="radio" name="q7" value="Never paid but would consider paying">Never paid, but would consider paying</label>
+            <label><input type="radio" name="q7" value="Only use free tools">Only use free tools</label>
+            <label><input type="radio" name="q7" value="Not sure">Not sure</label>
+          </div></div>
+
+          <div class="q" id="spendFollow" data-q="spend" hidden><h4>How much have you spent on career-related tools or services?</h4><div class="opts">
+            <label><input type="radio" name="spend" value="Under Rs.500">Under Rs 500</label>
+            <label><input type="radio" name="spend" value="Rs.500–1,000">Rs 500 to Rs 1,000</label>
+            <label><input type="radio" name="spend" value="Rs.1,001–2,500">Rs 1,001 to Rs 2,500</label>
+            <label><input type="radio" name="spend" value="Above Rs.2,500">Above Rs 2,500</label>
+            <label><input type="radio" name="spend" value="Prefer not to say">Prefer not to say</label>
+          </div></div>
+
+          <div class="q" data-q="contact"><h4>Would you like an update when Applywise is ready?</h4><div class="hint">Optional. You can submit the survey without sharing contact details.</div><div class="opts">
+            <label><input type="radio" name="contact" value="Yes">Yes</label>
+            <label><input type="radio" name="contact" value="No" checked>No</label>
+          </div>
+          <div id="contactFields" hidden>
+            <input class="field" name="personName" placeholder="Your name (optional)" autocomplete="name">
+            <input class="field" name="whatsapp" placeholder="WhatsApp number, for example 03001234567" inputmode="tel" autocomplete="tel">
+          </div></div>
+
+          <button class="btn submit" type="submit">Submit my answers</button>
+          <div class="error" id="errorMsg" role="alert"></div>
+          <p class="privacy">Your name and WhatsApp number are optional. You do not need to upload or share your CV. Please do not enter sensitive personal information.</p>
+        </form>
+      </div>
     </div>
   </div>
 </section>
@@ -936,6 +1070,107 @@ if('IntersectionObserver' in window){
   const io=new IntersectionObserver(es=>es.forEach(en=>bar.classList.toggle('hide',en.isIntersecting)),{threshold:0.05});
   io.observe($('apply'));
 }
+/* ---------- 7-question survey (same as the original page) */
+const SURVEY_PAGE='applywise-survey-test';
+(()=>{
+/* Survey */
+const form=document.getElementById('researchForm');
+const errorBox=document.getElementById('errorMsg');
+const successBox=document.getElementById('successMsg');
+const capMsg=document.getElementById('capMsg');
+
+const radio=name=>{const s=form.querySelector('input[name="'+name+'"]:checked');return s?s.value:'';};
+const checked=name=>Array.from(form.querySelectorAll('input[name="'+name+'"]:checked')).map(i=>i.value);
+const block=name=>form.querySelector('.q[data-q="'+name+'"]');
+
+form.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.name==='q7'){
+    const paid=t.value.startsWith('Paid before');
+    document.getElementById('spendFollow').hidden=!paid;
+    if(!paid)form.querySelectorAll('input[name="spend"]').forEach(x=>x.checked=false);
+  }
+  if(t.name==='contact'){
+    document.getElementById('contactFields').hidden=t.value!=='Yes';
+  }
+  /* "No tools" cannot be picked together with a tool */
+  if(t.name==='q5'&&t.checked){
+    form.querySelectorAll('input[name="q5"]').forEach(x=>{
+      if(x!==t&&(t.hasAttribute('data-none')||x.hasAttribute('data-none')))x.checked=false;
+    });
+  }
+  /* Up to 2 options in question 6 */
+  if(t.name==='q6'){
+    if(checked('q6').length>2){t.checked=false;capMsg.style.display='block';}
+    else capMsg.style.display='none';
+  }
+  const q=t.closest('.q');
+  if(q)q.classList.remove('missing');
+});
+
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  form.querySelectorAll('.q.missing').forEach(q=>q.classList.remove('missing'));
+  errorBox.style.display='none';
+  successBox.style.display='none';
+
+  const missing=[];
+  ['q1','q2','q3'].forEach(n=>{if(!radio(n))missing.push(n);});
+  if(!checked('q4').length)missing.push('q4');
+  if(!checked('q6').length)missing.push('q6');
+  if(!radio('q7'))missing.push('q7');
+
+  const whatsapp=(form.elements.whatsapp.value||'').trim();
+  const digits=whatsapp.replace(/\D/g,'');
+  const badPhone=radio('contact')==='Yes'&&whatsapp!==''&&(digits.length<10||digits.length>15);
+
+  if(missing.length||badPhone){
+    missing.forEach(n=>block(n).classList.add('missing'));
+    if(badPhone)block('contact').classList.add('missing');
+    const nums=missing.map(n=>n.replace('q',''));
+    let msg='';
+    if(nums.length)msg='Please answer question'+(nums.length>1?'s ':' ')+nums.join(', ')+'.';
+    if(badPhone)msg+=(msg?' ':'')+'Please check the WhatsApp number. It should have 10 to 15 digits.';
+    errorBox.textContent=msg;
+    errorBox.style.display='block';
+    const first=form.querySelector('.q.missing');
+    (first||errorBox).scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
+
+  const wantsUpdate=radio('contact')==='Yes';
+  const payload={
+    q1:radio('q1'),q2:radio('q2'),q3:radio('q3'),
+    q4:checked('q4'),q5:checked('q5'),q6:checked('q6'),
+    q7:radio('q7'),spend:radio('spend'),
+    contact:radio('contact')||'No',
+    personName:wantsUpdate?(form.elements.personName.value||'').trim():'',
+    whatsapp:wantsUpdate?whatsapp:''
+  };
+
+  const btn=form.querySelector('button[type="submit"]');
+  const label=btn.textContent;
+  btn.disabled=true;btn.textContent='Sending...';
+
+  try{
+    const res=await send({action:'questionnaire',...payload,page:SURVEY_PAGE});
+    if(!res||!res.saved)throw new Error('not saved');
+    successBox.innerHTML='<strong>Thank you for your time.</strong><br>Your answers have been sent and will help shape Applywise. If you shared your WhatsApp number, we will let you know when it is ready.';
+    successBox.style.display='block';
+    form.reset();
+    document.getElementById('spendFollow').hidden=true;
+    document.getElementById('contactFields').hidden=true;
+    capMsg.style.display='none';
+    successBox.scrollIntoView({behavior:'smooth',block:'center'});
+  }catch(err){
+    errorBox.textContent='We could not send your answers. Please check your internet connection and try again.';
+    errorBox.style.display='block';
+    errorBox.scrollIntoView({behavior:'smooth',block:'center'});
+  }finally{
+    btn.disabled=false;btn.textContent=label;
+  }
+});
+})();
 }
 </script>
 </body>
