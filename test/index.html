@@ -1104,7 +1104,7 @@ function userErr(message,field){const e=new Error(message);e.user=true;e.field=f
 let pendingAnswers=null,answersSent=false;
 async function send(payload){
   if(window.APPLYWISE_MOCK)return window.APPLYWISE_MOCK(payload);
-  const ctrl=new AbortController();const t=setTimeout(()=>ctrl.abort(),150000);
+  const ctrl=new AbortController();const t=setTimeout(()=>ctrl.abort(),240000);
   try{
     const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=UTF-8'},body:JSON.stringify(payload),signal:ctrl.signal});
     return await r.json();
