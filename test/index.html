@@ -226,6 +226,7 @@ footer{background:#0c2341;color:#cfdbe8;padding:26px 0}
 .saved-cv{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;background:var(--green-bg);border:1px solid #bfe2d3;border-radius:8px;padding:12px 14px;font-size:15px;color:#1d5a44}
 .saved-cv b{color:#174a38;overflow-wrap:anywhere}
 .link-btn{background:none;border:0;padding:6px 0;font:inherit;font-size:15px;font-weight:700;color:var(--blue);text-decoration:underline;cursor:pointer}
+#apply[hidden]{display:none!important}
 .working{padding:8px 4px}
 .working h3{font-size:24px;margin:0 0 16px}
 .w-steps{list-style:none;padding:0;margin:0 0 20px;display:grid;gap:10px}
@@ -973,6 +974,7 @@ function showUses(){
 /* The CV tool opens once the 7-question survey is sent (remembered on this device). */
 function setToolLock(){
   const done=!!store.get('surveyDone');
+  $('apply').hidden=!done; // the whole CV tool stays hidden until the survey is sent
   $('toolLock').hidden=done;
   if(!done)form.hidden=true;else if($('working').hidden&&$('result').hidden)form.hidden=false;
   $('unlockNote').hidden=done;
@@ -982,6 +984,7 @@ function setToolLock(){
   });
 }
 setToolLock();
+if(!store.get('surveyDone')&&location.hash==='#apply')setTimeout(()=>$('survey').scrollIntoView({block:'start'}),50);
 
 $('changeCv').addEventListener('click',()=>{cvState=null;store.del('cv');showSaved();$('fCv').value='';setFileLabel($('fCv'),$('cvBox'),$('cvName'));});
 
